@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Lays out a part's revision history as a transit-style line diagram and draws it as SVG strings.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kylebegeman/corbelo-revision-line.git"
+  },
   "type": "module",
   "sideEffects": false,
   "engines": {
