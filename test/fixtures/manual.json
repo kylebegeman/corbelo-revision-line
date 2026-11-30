@@ -1,0 +1,62 @@
+{
+"name": "manual",
+"options": {"fold": false},
+"history": {
+"current": 9,
+"lines": [
+{"id":"main","name":"Main","parent":null,"forkedFrom":null,"ended":false},
+{"id":"line-1","name":"Snap lid","parent":"main","forkedFrom":3,"ended":false},
+{"id":"line-2","name":"M5 insert","parent":"main","forkedFrom":5,"ended":false}
+],
+"revisions": [
+{"number":1,"line":"main","parent":null,"check":"pass","time":"2026-10-28T09:12:00"},
+{"number":2,"line":"main","parent":1,"check":"pass","time":"2026-10-29T14:03:00"},
+{"number":3,"line":"main","parent":2,"check":"warn","time":"2026-11-02T10:40:00"},
+{"number":4,"line":"line-1","parent":3,"check":"pass","time":"2026-11-03T08:15:00"},
+{"number":5,"line":"main","parent":3,"named":"Fits the rail","check":"pass","time":"2026-11-05T16:21:00"},
+{"number":6,"line":"line-1","parent":4,"check":"fail","time":"2026-11-09T11:02:00"},
+{"number":7,"line":"line-2","parent":5,"check":"pass","time":"2026-11-12T09:30:00"},
+{"number":8,"line":"main","parent":5,"check":"pass","time":"2026-11-14T13:55:00"},
+{"number":9,"line":"line-2","parent":7,"check":"warn","time":"2026-11-20T17:08:00"},
+{"number":10,"line":"main","parent":8,"check":"not_measured","time":"2026-12-01T10:00:00"},
+{"number":11,"line":"line-1","parent":6,"check":"pass","time":"2026-12-02T15:45:00"}
+]
+},
+"expected": {
+"rows": [
+{"kind":"revision","number":11,"lane":1},
+{"kind":"revision","number":10,"lane":0},
+{"kind":"revision","number":9,"lane":2},
+{"kind":"revision","number":8,"lane":0},
+{"kind":"revision","number":7,"lane":2},
+{"kind":"revision","number":6,"lane":1},
+{"kind":"revision","number":5,"lane":0},
+{"kind":"revision","number":4,"lane":1},
+{"kind":"revision","number":3,"lane":0},
+{"kind":"revision","number":2,"lane":0},
+{"kind":"revision","number":1,"lane":0}
+],
+"visible": [
+{"id":"main","lane":0,"color":0},
+{"id":"line-1","lane":1,"color":1},
+{"id":"line-2","lane":2,"color":2}
+],
+"currentPath": ["line-2","main"],
+"unresolved": [9],
+"stats": {"total":11,"lines":2,"open":2,"rows":11,"lanes":3,"stubs":0},
+"cells": [
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"halo\" d=\"M29 14.0V28\"/><path class=\"ln c1\" d=\"M29 14.0V28\"/><path class=\"ln-in c1\" d=\"M29 14.0V28\"/><rect class=\"term c1\" x=\"22.5\" y=\"12.3\" width=\"13\" height=\"3.4\" rx=\"0.6\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"halo\" d=\"M29 0V28\"/><path class=\"ln c1\" d=\"M29 0V28\"/><path class=\"ln-in c1\" d=\"M29 0V28\"/><path class=\"halo\" d=\"M13 14.0V28\"/><path class=\"ln c0 cur\" d=\"M13 14.0V28\"/><path class=\"ln-in c0 cur\" d=\"M13 14.0V28\"/><rect class=\"term c0 cur\" x=\"6.5\" y=\"12.3\" width=\"13\" height=\"3.4\" rx=\"0.6\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"halo\" d=\"M13 0V28\"/><path class=\"ln c0 cur\" d=\"M13 0V28\"/><path class=\"ln-in c0 cur\" d=\"M13 0V28\"/><path class=\"halo\" d=\"M29 0V28\"/><path class=\"ln c1\" d=\"M29 0V28\"/><path class=\"ln-in c1\" d=\"M29 0V28\"/><path class=\"halo\" d=\"M45 14.0V28\"/><path class=\"ln c2 cur\" d=\"M45 14.0V28\"/><path class=\"ln-in c2 cur\" d=\"M45 14.0V28\"/><circle class=\"here-o\" cx=\"45\" cy=\"14.0\" r=\"7\"/><circle class=\"here-i\" cx=\"45\" cy=\"14.0\" r=\"2.6\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"halo\" d=\"M29 0V28\"/><path class=\"ln c1\" d=\"M29 0V28\"/><path class=\"ln-in c1\" d=\"M29 0V28\"/><path class=\"halo\" d=\"M45 0V28\"/><path class=\"ln c2 cur\" d=\"M45 0V28\"/><path class=\"ln-in c2 cur\" d=\"M45 0V28\"/><path class=\"halo\" d=\"M13 0V28\"/><path class=\"ln c0 cur\" d=\"M13 0V28\"/><path class=\"ln-in c0 cur\" d=\"M13 0V28\"/><rect class=\"tick c0 cur\" x=\"14\" y=\"12.5\" width=\"6\" height=\"3\" rx=\"0.5\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"halo\" d=\"M13 0V28\"/><path class=\"ln c0 cur\" d=\"M13 0V28\"/><path class=\"ln-in c0 cur\" d=\"M13 0V28\"/><path class=\"halo\" d=\"M29 0V28\"/><path class=\"ln c1\" d=\"M29 0V28\"/><path class=\"ln-in c1\" d=\"M29 0V28\"/><path class=\"halo\" d=\"M45 0V28\"/><path class=\"ln c2 cur\" d=\"M45 0V28\"/><path class=\"ln-in c2 cur\" d=\"M45 0V28\"/><rect class=\"tick c2 cur\" x=\"46\" y=\"12.5\" width=\"6\" height=\"3\" rx=\"0.5\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"halo\" d=\"M13 0V28\"/><path class=\"ln c0 cur\" d=\"M13 0V28\"/><path class=\"ln-in c0 cur\" d=\"M13 0V28\"/><path class=\"halo\" d=\"M45 0V28\"/><path class=\"ln c2 cur\" d=\"M45 0V28\"/><path class=\"ln-in c2 cur\" d=\"M45 0V28\"/><path class=\"halo\" d=\"M29 0V28\"/><path class=\"ln c1\" d=\"M29 0V28\"/><path class=\"ln-in c1\" d=\"M29 0V28\"/><rect class=\"tick c1\" x=\"30\" y=\"12.5\" width=\"6\" height=\"3\" rx=\"0.5\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"ln c2 cur\" d=\"M13 14.0H38Q45 14.0 45 7.0V0\"/><path class=\"ln-in c2 cur\" d=\"M13 14.0H38Q45 14.0 45 7.0V0\"/><path class=\"halo\" d=\"M29 0V28\"/><path class=\"ln c1\" d=\"M29 0V28\"/><path class=\"ln-in c1\" d=\"M29 0V28\"/><path class=\"halo\" d=\"M13 0V28\"/><path class=\"ln c0 cur\" d=\"M13 0V28\"/><path class=\"ln-in c0 cur\" d=\"M13 0V28\"/><circle class=\"xch\" cx=\"13\" cy=\"14.0\" r=\"4.6\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"halo\" d=\"M13 0V28\"/><path class=\"ln c0 cur\" d=\"M13 0V28\"/><path class=\"ln-in c0 cur\" d=\"M13 0V28\"/><path class=\"halo\" d=\"M29 0V28\"/><path class=\"ln c1\" d=\"M29 0V28\"/><path class=\"ln-in c1\" d=\"M29 0V28\"/><rect class=\"tick c1\" x=\"30\" y=\"12.5\" width=\"6\" height=\"3\" rx=\"0.5\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"ln c1\" d=\"M13 14.0H22Q29 14.0 29 7.0V0\"/><path class=\"ln-in c1\" d=\"M13 14.0H22Q29 14.0 29 7.0V0\"/><path class=\"halo\" d=\"M13 0V28\"/><path class=\"ln c0 cur\" d=\"M13 0V28\"/><path class=\"ln-in c0 cur\" d=\"M13 0V28\"/><circle class=\"xch\" cx=\"13\" cy=\"14.0\" r=\"4.6\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"halo\" d=\"M13 0V28\"/><path class=\"ln c0 cur\" d=\"M13 0V28\"/><path class=\"ln-in c0 cur\" d=\"M13 0V28\"/><rect class=\"tick c0 cur\" x=\"14\" y=\"12.5\" width=\"6\" height=\"3\" rx=\"0.5\"/></svg>",
+"<svg class=\"gr\" width=\"72\" height=\"28\" viewBox=\"0 0 72 28\"><path class=\"halo\" d=\"M13 0V14.0\"/><path class=\"ln c0 cur\" d=\"M13 0V14.0\"/><path class=\"ln-in c0 cur\" d=\"M13 0V14.0\"/><rect class=\"tick c0 cur\" x=\"14\" y=\"12.5\" width=\"6\" height=\"3\" rx=\"0.5\"/></svg>"
+],
+"overview": {"args":{"width":600,"windowFrom":1},"svg":"<svg class=\"ov\" width=\"600\" height=\"74\" viewBox=\"0 0 600 74\"><path class=\"ov-grid\" d=\"M10.0 18V62\"/><text class=\"ov-m\" x=\"14.0\" y=\"72\">Oct</text><path class=\"ov-grid\" d=\"M126.0 18V62\"/><text class=\"ov-m\" x=\"130.0\" y=\"72\">Nov</text><path class=\"ov-grid\" d=\"M532.0 18V62\"/><text class=\"ov-m\" x=\"536.0\" y=\"72\">Dec</text><rect class=\"ov-win\" x=\"10.0\" y=\"14\" width=\"586.0\" height=\"46\" rx=\"3\"/><path class=\"ov-l c1\" d=\"M126.0 30L129.0 37H590.0\"/><path class=\"ov-l c2 cur\" d=\"M242.0 30L245.0 44H474.0\"/><path class=\"ov-l ov-main c0 cur\" d=\"M10.0 30H532.0\"/><circle class=\"named\" cx=\"242.0\" cy=\"30\" r=\"4\"/><text class=\"ov-n\" x=\"238.0\" y=\"12\">Fits · r5</text><circle class=\"here-o\" cx=\"474.0\" cy=\"44\" r=\"5.5\"/><circle class=\"here-i\" cx=\"474.0\" cy=\"44\" r=\"2\"/></svg>"}
+}
+}
