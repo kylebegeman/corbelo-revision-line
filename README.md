@@ -8,15 +8,17 @@ It is a port of the Corbelo design reference and is tested against it character 
 
 ## Install
 
-The package is built from source. From a checkout:
+The built `dist/` folder is committed, so the package installs straight from a git tag with no build step:
 
 ```sh
-npm install
-npm run build
-npm pack
+npm install github:kylebegeman/corbelo-revision-line#v0.1.0
 ```
 
-`npm pack` writes `corbelo-revision-line-0.1.0.tgz`, which another project installs with `npm install ./corbelo-revision-line-0.1.0.tgz`.
+Where the build machine has no `git` program, install the tag's tarball instead. The lock file then holds a plain HTTPS address and a checksum:
+
+```sh
+npm install https://github.com/kylebegeman/corbelo-revision-line/archive/refs/tags/v0.1.0.tar.gz
+```
 
 ## Use
 
@@ -170,9 +172,12 @@ The rows, lanes, colours, stats, cells and overview are the reference's, charact
 npm run typecheck
 npm test
 npm run build
+npm run check:dist
 ```
 
-The fixtures in `test/fixtures` hold histories with the rows, lanes, colours, stats and SVG that the Corbelo design reference gives for them.
+`dist/` is committed so that the package installs from a tag. After a change to `src/`, run `npm run build` and commit the result. `npm run check:dist` fails when `dist/` is not what `src/` builds to, and CI runs it.
+
+The fixtures in `test/fixtures` hold histories with the rows, lanes, colours, stats and SVG that the Corbelo design reference gives for them. They are exported from the reference by a script that is not part of this repository.
 
 ## Licence
 

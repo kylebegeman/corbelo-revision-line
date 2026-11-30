@@ -24,9 +24,9 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
-    "prepack": "npm run build"
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",
