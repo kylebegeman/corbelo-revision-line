@@ -81,3 +81,29 @@ export function shortHistory(): History {
     ],
   };
 }
+
+/**
+ * A history written as one step per revision, numbered from 1. A step is the id of the line the revision is on.
+ * `"lid@3"` starts the line `lid` where it leaves its parent at revision 3. The first step must be `"main"`.
+ */
+export function sketch(steps: readonly string[], more: { current?: number; ended?: readonly string[]; named?: Readonly<Record<number, string>> } = {}): History {
+  const lines: Line[] = [{ id: "main", name: "Main", parent: null, forkedFrom: null, ended: false }];
+  const revisions: Revision[] = [];
+  const tip = new Map<string, number>();
+  steps.forEach((step, k) => {
+    const number = k + 1;
+    const [id, from] = step.split("@") as [string, string | undefined];
+    if (from !== undefined) {
+      const forkedFrom = Number(from);
+      const parent = (revisions[forkedFrom - 1] as Revision).line;
+      lines.push({ id, name: `${id.charAt(0).toUpperCase()}${id.slice(1)}`, parent, forkedFrom, ended: more.ended?.includes(id) ?? false });
+      tip.set(id, forkedFrom);
+    }
+    const revision: Revision = { number, line: id, parent: tip.get(id) ?? null, check: "pass" };
+    const name = more.named?.[number];
+    if (name !== undefined) revision.named = name;
+    revisions.push(revision);
+    tip.set(id, number);
+  });
+  return { revisions, lines, current: more.current ?? steps.length };
+}

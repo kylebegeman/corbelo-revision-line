@@ -36,13 +36,17 @@ export interface History {
 }
 
 export interface Options {
-  /** Most lanes drawn side by side, the main line included. Default 4. */
+  /** Most lanes drawn side by side, the main line included. Only the current path may take more. Default 4. */
   maxLanes?: number;
   /** A run of this many plain revisions or more folds into one row. Default 4. */
   foldRun?: number;
   /** Fold runs and hide old ended lines. Default true. */
   fold?: boolean;
-  /** An ended line stays visible while its last revision is within this many of the newest. Default 45. */
+  /**
+   * How long something old stays in a folded diagram, in revision numbers back from the newest: an ended line stays
+   * visible while its last revision is within this many, and a stub keeps the row it leaves from while that row is.
+   * Default 45.
+   */
   recentWindow?: number;
   /** The latest revisions always shown on the current line and on each line it came from. Default 5. */
   recentOnPath?: number;
@@ -64,7 +68,7 @@ export interface RevisionRow {
   kind: "revision";
   /** The revision object that was passed in. */
   revision: Revision;
-  /** The lane of the revision's line, or null when that line has no lane. Such a row gets no mark in the diagram. */
+  /** The lane of the revision's line, or null when that line has no lane. The mark of such a row sits at the edge of the cell. */
   lane: number | null;
   mark: Mark;
   /** True when this revision is a warn or fail on an open line with no later pass on that line. */
@@ -106,11 +110,11 @@ export interface LineLayout {
   visible: boolean;
   /** The lane, 0 for the main line. Null for a visible line means it is drawn only as a stub. */
   lane: number | null;
-  /** The colour index 0 to 5 of a visible line, or null for a line that is not visible. */
+  /** The colour index of a line with a lane: 0 for the main line, 1 to 5 for the others. Null for a line without a lane. */
   color: number | null;
   /** True when the line is the current revision's line or one it came from. */
   onCurrentPath: boolean;
-  /** The lane in the overview strip, or null when the strip has no place left for the line. */
+  /** The lane in the overview strip, or null when the strip has no lane left for the line. */
   overviewLane: number | null;
 }
 
@@ -122,8 +126,10 @@ export interface Stats {
   /** Lines other than the main line that have not ended. */
   open: number;
   rows: number;
-  /** Lanes the diagram column needs, the main line included. */
+  /** Lanes the diagram column needs, the main line included. More than `maxLanes` when the current path is nested deeper. */
   lanes: number;
+  /** Lines that have a lane, the main line included. */
+  drawn: number;
   /** Visible lines drawn only as a stub. */
   stubs: number;
 }
@@ -147,8 +153,8 @@ export interface Layout {
   newest: number;
   /** The first revision of each calendar month, lowest first, with the month's short English name. */
   months: { number: number; label: string }[];
-  /** The named revisions, lowest first. */
-  named: { number: number; name: string }[];
+  /** The named revisions, lowest first, each with the id of its line. */
+  named: { number: number; name: string; line: string }[];
   /** The options the layout was made with, defaults filled in. */
   options: Required<Options>;
 }
