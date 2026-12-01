@@ -1,6 +1,32 @@
-# corbelo-revision-line
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/lockup-dark.svg">
+    <img src="docs/readme/lockup-light.svg" alt="Corbelo Revision Line" height="56">
+  </picture>
+</h1>
 
-Lays out a part's revision history as a transit-style line diagram: one revision per table row, newest first, each line of work in a lane of its own.
+<p align="center">
+  <strong>A part's revision history as a line diagram.</strong><br>
+  No runtime dependencies, no CSS, no DOM. Runs in Node 22 or later and in browsers. MIT.
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#use">Use</a> ·
+  <a href="#styling-contract">Styling</a> ·
+  <a href="#rules">Rules</a> ·
+  <a href="#develop">Develop</a> ·
+  <a href="#licence">Licence</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/history-dark.svg">
+    <img src="docs/readme/history-light.svg" alt="A table of nine revisions, newest first. Three lines of work, Main, Snap lid and Vented, each run in a lane of their own beside it, and an overview strip of the whole history runs along the top." width="100%">
+  </picture>
+</p>
+
+`corbelo-revision-line` lays out a part's revision history as a transit-style line diagram: one revision per table row, newest first, each line of work in a lane of its own.
 
 It takes the revisions and the lines they are on, and returns the rows of the table as plain data, with a lane and a colour index for each line. Two functions draw from that result: the diagram cell for one row, and an overview strip of the whole history. Both return SVG as a string. You build the rest of the table yourself.
 
