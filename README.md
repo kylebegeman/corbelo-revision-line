@@ -5,6 +5,9 @@
   </picture>
 </h1>
 
+> [!NOTE]
+> Archived on 2026-12-01. Corbelo no longer draws the revision line, and nothing uses this package. The code and the v0.1.0 release stay here as they were.
+
 <p align="center">
   <strong>A part's revision history as a line diagram.</strong><br>
   No runtime dependencies, no CSS, no DOM. Runs in Node 22 or later and in browsers. MIT.
